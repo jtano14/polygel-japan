@@ -320,25 +320,12 @@ h1{font-size:clamp(2.5rem,4.2vw,3.5rem);line-height:1.14;letter-spacing:-.035em;
 /* Corporate partner logos: consistent framing without distorting artwork */
 /* Borderless partner logo marquee, with visual balancing for source artwork */
 .client-logo-placeholder{width:190px;height:96px;padding:0 10px;box-sizing:border-box;overflow:visible;border:0;background:transparent;gap:0}
-.client-logo-placeholder img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;transform:scale(1.06);transform-origin:center}
-.client-logo-placeholder img[alt="Siegwerk"],
-.client-logo-placeholder img[alt="Umicore"],
-.client-logo-placeholder img[alt="Brenntag"],
-.client-logo-placeholder img[alt="Haldor Topsoe"]{transform:scale(1.55)}
-.client-logo-placeholder img[alt="Dow"],
-.client-logo-placeholder img[alt="DuPont"],
-.client-logo-placeholder img[alt="ExxonMobil"]{transform:scale(1.25)}
+.client-logo-placeholder img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;transform-origin:center}
 
 /* Partner marquee: border-free logos, with larger artwork for small source images */
 .clients-set{gap:1.75rem;padding-right:1.75rem}
 .clients-marquee .client-logo-placeholder{width:205px;height:100px;padding:0;border:none!important;outline:none!important;box-shadow:none!important;background:transparent!important;overflow:visible}
-.clients-marquee .client-logo-placeholder img{width:100%;height:100%;object-fit:contain;transform:scale(1.12)}
-.clients-marquee .client-logo-placeholder img[alt="Brenntag"],
-.clients-marquee .client-logo-placeholder img[alt="Siegwerk"],
-.clients-marquee .client-logo-placeholder img[alt="Umicore"],
-.clients-marquee .client-logo-placeholder img[alt="Haldor Topsoe"]{transform:scale(2.15)}
-.clients-marquee .client-logo-placeholder img[alt="Dow"],
-.clients-marquee .client-logo-placeholder img[alt="DuPont"]{transform:scale(1.7)}
+.clients-marquee .client-logo-placeholder img{width:100%;height:100%;object-fit:contain;}
 
 @media(min-width:801px) and (max-width:1150px){.office-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.office-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -423,3 +410,6 @@ h1{font-size:clamp(2.5rem,4.2vw,3.5rem);line-height:1.14;letter-spacing:-.035em;
 /* Fit complete partner artwork inside each marquee slot without cropping. */
 .clients-marquee .client-logo-placeholder{padding:10px 12px;overflow:visible;box-sizing:border-box}
 .clients-marquee .client-logo-placeholder img,.clients-marquee .client-logo-placeholder img[alt]{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;transform:none}
+
+.clients-marquee .client-logo-placeholder img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;transform:none!important;clip-path:none!important}
+.clients-marquee .client-logo-placeholder{padding:12px 16px;overflow:visible!important}
