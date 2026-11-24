@@ -419,3 +419,7 @@ h1{font-size:clamp(2.5rem,4.2vw,3.5rem);line-height:1.14;letter-spacing:-.035em;
 
 /* Keep the three adjacent homepage section titles identical. */
 .about-heading h2,.clients-heading h2,.showcase-heading h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.2;font-weight:700}
+
+/* Fit complete partner artwork inside each marquee slot without cropping. */
+.clients-marquee .client-logo-placeholder{padding:10px 12px;overflow:visible;box-sizing:border-box}
+.clients-marquee .client-logo-placeholder img,.clients-marquee .client-logo-placeholder img[alt]{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;transform:none}
