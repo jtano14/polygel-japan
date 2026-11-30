@@ -5,12 +5,13 @@
  const GA_ID=""; // Add the verified Google Analytics 4 measurement ID later.
  let choice=null;
  try{choice=localStorage.getItem(KEY)}catch(_){}
- const banner=document.createElement("aside");
+ const banner=document.createElement("dialog");
  banner.className="cookie-banner";
  banner.setAttribute("aria-label","Cookie preferences");
  banner.innerHTML='<div class="cookie-banner-inner"><p>Polygel Japan uses optional analytics cookies to understand website traffic and improve our services. Analytics remains off unless you accept. Read our <a href="privacy.html">Privacy Policy</a>.</p><div class="cookie-actions"><button type="button" data-cookie-choice="reject">Reject</button><button type="button" data-cookie-choice="accept">Accept analytics</button></div></div>';
- banner.hidden=choice==="accept"||choice==="reject";
+
  document.body.appendChild(banner);
+ if(choice!=="accept"&&choice!=="reject")banner.show();
  let analyticsLoaded=false;
  function loadAnalytics(){
    if(analyticsLoaded||!/^G-[A-Z0-9]+$/.test(GA_ID))return;
@@ -28,10 +29,13 @@
  function choose(value){
    choice=value;
    try{localStorage.setItem(KEY,value)}catch(_){}
-   banner.hidden=true;
+   banner.close();
    if(value==="accept")loadAnalytics();
    else if(analyticsLoaded){window.location.reload()}
  }
  banner.querySelectorAll("[data-cookie-choice]").forEach(button=>button.addEventListener("click",()=>choose(button.dataset.cookieChoice)));
- document.querySelectorAll(".cookie-settings-trigger").forEach(button=>button.addEventListener("click",()=>{banner.hidden=false;banner.querySelector("button").focus()}));
+ document.querySelectorAll(".cookie-settings-trigger").forEach(button=>button.addEventListener("click",()=>{
+   if(banner.open)banner.close();
+   banner.showModal();
+ }));
 })();
