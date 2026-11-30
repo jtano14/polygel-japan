@@ -62,12 +62,12 @@ document.querySelectorAll(".quick-top").forEach(button=>{
 /* Office selector: functions are confirmed; precise addresses remain pending. */
 const officeCards=[...document.querySelectorAll(".office-card")];
 const officeDetails=[
-  {name:"Japan",type:"TRADE & SALES",address:"1-22-9, Tsukaguchi-cho, Amagasaki, Hyogo, Japan 661-0002"},
-  {name:"India",type:"HEADQUARTERS · MANUFACTURING · TRADE & SALES",address:"2204, 22nd floor, G-Square Business Park CHS Ltd.\nOpp. Sanpada Railway Station, Sector 30A, Vashi\nNavi Mumbai 400705, India"},
-  {name:"Brunei",type:"MANUFACTURING HUB",address:"Plot 5C1B, Salambigar Industrial Park, Brunei Darussalam, BU1129"},
-  {name:"Singapore",type:"TRADE & SALES",address:"531 Upper Cross Street, #02-11 Hong Lim Complex, Singapore 050531"},
+  {name:"Japan",type:"TRADE & SALES",address:"1-22-9, Tsukaguchi-cho,\nAmagasaki, Hyogo,\nJapan 661-0002"},
+  {name:"India",type:"HEADQUARTERS · MANUFACTURING · TRADE & SALES",address:"2204, 22nd floor, G-Square Business\nPark CHS Ltd., Opp. Sanpada Railway Station,\nSector 30A, Vashi, Navi Mumbai 400705"},
+  {name:"Brunei",type:"MANUFACTURING HUB",address:"Plot 5C1B, Salambigar Industrial Park,\nBrunei Darussalam, BU1129"},
+  {name:"Singapore",type:"TRADE & SALES",address:"531 Upper Cross Street,\n#02-11 Hong Lim Complex,\nSingapore 050531"},
   {name:"Florida, USA",type:"SALES OFFICE"},
-  {name:"Germany",type:"SALES OFFICE"}
+  {name:"City TBA, Germany",type:"SALES OFFICE"}
 ];
 const officeMap=document.querySelector("#office-map-frame");
 const officeDirections=document.querySelector("#office-directions");
@@ -90,12 +90,12 @@ officeCards.forEach((card,index)=>{
     if(type)type.textContent=office.type;
     const phone=document.querySelector("#office-phone");
     if(phone)phone.hidden=index!==0;
-    if(address)address.textContent=office.address||"Full office address pending confirmation.";
-    document.querySelectorAll("#network .office-notice, #network .office-map-pending").forEach(element=>{
+    if(address)address.textContent=office.address||"";
+    document.querySelectorAll("#office-directions-pending, #network .office-map-pending").forEach(element=>{
       element.hidden=Boolean(office.address);
     });
     if(officeMap&&officeDirections){
-      const query=encodeURIComponent(office.address?.replaceAll("\n",", ")||"");
+      const query=encodeURIComponent(office.address?.replaceAll("\n"," ")||"");
       officeMap.hidden=officeDirections.hidden=!office.address;
       if(office.address){
         const embed=index===0?japanOfficeMap:`https://www.google.com/maps?q=${query}&output=embed`;

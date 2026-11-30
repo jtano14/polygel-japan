@@ -262,12 +262,12 @@ h1{font-size:clamp(2.5rem,4.2vw,3.5rem);line-height:1.14;letter-spacing:-.035em;
 .office-card.is-selected{border-color:#0d653f;background:linear-gradient(140deg,#fff,#dcece7)}
 .office-card:focus-visible{outline:3px solid var(--brand-lime);outline-offset:3px}
 .office-panel{display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%);grid-template-rows:minmax(0,1fr);border:1px solid var(--border);border-radius:14px;overflow:hidden;height:385px;background:#f3f7f4}
-.office-info{padding:clamp(1.5rem,3vw,3rem);overflow:auto}
+.office-info{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(1.5rem,3vw,3rem);overflow:auto}
 .office-info h3{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2;margin:0}
 #office-type{line-height:1.4;min-height:2.8em;margin:0 0 .5rem}
-#office-city{font-size:1rem;line-height:1.25;min-height:1.25em;margin:.2rem 0 .75rem}
-#office-address{margin:0}
-#office-phone{margin:.35rem 0 0}
+#office-city{font-size:1rem;line-height:1.25;flex:none;min-height:1.25em;margin:.2rem 0 .75rem}
+#office-address{margin:0 0 .35rem}
+#office-phone{margin:0 0 .7rem}
 .office-info>p{max-width:33rem}
 #office-address{white-space:pre-line}
 .office-map [hidden]{display:none}
@@ -275,6 +275,8 @@ h1{font-size:clamp(2.5rem,4.2vw,3.5rem);line-height:1.14;letter-spacing:-.035em;
 .office-map iframe{width:100%;height:100%;display:block;border:0}
 .office-map iframe[hidden]{display:none}
 .office-directions{display:inline-block;margin-top:1rem;padding:.65rem 1rem;border-radius:5px;background:#0d4532;color:#fff;text-decoration:none}
+.office-info .office-directions{margin-top:auto}
+.office-directions[aria-disabled="true"]{opacity:.55}
 .office-directions[hidden]{display:none}
 .office-notice{font-size:.84rem;color:#657b6c}
 .office-map{display:grid;place-items:center;padding:2rem;background:repeating-linear-gradient(45deg,#e0ebe5,#e0ebe5 14px,#e8f1eb 14px,#e8f1eb 28px);text-align:center;color:#456554}
