@@ -84,7 +84,9 @@ officeCards.forEach((card,index)=>{
     const name=document.querySelector("#office-name");
     const type=document.querySelector("#office-type");
     const address=document.querySelector("#office-address");
-    if(name)name.textContent=index===0?"Japan · Amagasaki, Hyogo":office.name;
+    if(name)name.textContent=office.name;
+    const city=document.querySelector("#office-city");
+    if(city)city.textContent=index===0?"Amagasaki, Hyogo":"";
     if(type)type.textContent=office.type;
     const phone=document.querySelector("#office-phone");
     if(phone)phone.hidden=index!==0;
