@@ -1,0 +1,195 @@
+@media(max-width:1050px){
+.site-header{flex-wrap:wrap}
+.menu-toggle{display:block;margin-left:auto;border:1px solid var(--border);background:white;padding:.6rem 1rem;font:inherit;cursor:pointer}
+.site-nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0}
+.site-nav.is-open{display:flex}
+.site-nav a{padding:.8rem 0;border-top:1px solid var(--border)}
+}
+@media(max-width:700px){
+.hero{grid-template-columns:1fr;min-height:0}
+.hero-copy{padding:3rem 1.25rem}
+.hero-art{min-height:230px}
+.explore{padding:3rem 1.25rem}
+.explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.explore-grid a{min-height:125px;padding:1rem;font-size:.9rem}
+.placeholder{padding:2.5rem 1.25rem}
+.site-footer{align-items:flex-start;flex-direction:column;gap:.75rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(max-width:900px){
+.intro-layout{grid-template-columns:1fr;gap:1.25rem;padding:1rem 1.25rem 2rem}
+.explore-list a{min-height:55px}
+.explore-list a span{font-size:clamp(1.2rem,4vw,1.8rem)}
+.intro-layout .hero-copy{padding:.5rem 0}
+.intro-layout .hero-art{min-height:160px}
+}
+
+@media(max-width:900px){.intro-layout{grid-template-columns:1fr;gap:1.25rem;padding-left:1.25rem;padding-right:1.25rem}.explore-list a{min-height:55px}.explore-list a span{font-size:clamp(1.2rem,4vw,1.8rem)}}
+
+@media(max-width:600px){
+.feature-accordion{height:215px;gap:3px}
+.feature-panel{padding:2.4rem .4rem .7rem}
+.feature-panel.is-active{flex:6}
+.feature-number{top:.5rem;left:.35rem;font-size:.8rem}
+.feature-panel-content strong{font-size:.85rem}
+.feature-panel-content small{font-size:.7rem}
+}
+
+@media(max-width:700px){
+.about-heading{display:block}.about-heading>p{margin-top:.65rem}
+.about-gallery{height:360px;flex-direction:column;gap:6px}
+.about-panel{flex:1}.about-panel.is-active{flex:3}
+.about-panel-label{font-size:1rem}
+.about-details{padding:1.1rem}
+.company-facts{grid-template-columns:1fr}
+.company-facts>div{grid-template-columns:120px 1fr}
+.about-name-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:1050px){.masonry-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.masonry-card,.masonry-card--2,.masonry-card--3{height:310px}}
+@media(max-width:700px){.showcase-heading{display:block}.showcase-heading>p{margin-top:.7rem}.chroma-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.chroma-card{min-height:195px}.chroma-card img{filter:brightness(.8)}.chroma-caption{padding:2.5rem .7rem .8rem}.masonry-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.masonry-card,.masonry-card--2,.masonry-card--3{height:275px}.masonry-card:nth-child(even){height:325px}.masonry-caption{padding:2rem .7rem .8rem}}
+@media(max-width:380px){.chroma-grid{grid-template-columns:1fr}.chroma-card{min-height:190px}}
+
+
+@media(max-width:700px){.flow-row{height:105px}.flow-trigger{grid-template-columns:24px minmax(0,1fr) 22px;gap:.65rem;padding:0 1rem}.flow-trigger strong{font-size:clamp(1.05rem,4.2vw,1.6rem)}.flow-track span{font-size:1.4rem}.flow-track img{width:115px;height:58px}.flow-band{display:none}}
+
+/* Two-column row layout after removing navigation arrows */
+@media(max-width:700px){.flow-trigger{grid-template-columns:24px minmax(0,1fr)}}
+
+/* On phones, every About Us title remains horizontal and legible. */
+@media(max-width:700px){
+  .about-panel:not(.is-active) .about-panel-label{
+    writing-mode:horizontal-tb;transform:none;left:.85rem;right:.5rem;
+    bottom:.55rem;max-height:none;white-space:normal;
+    font-size:clamp(.82rem,3.5vw,1rem);line-height:1.2
+  }
+  .about-panel.is-active .about-panel-label{left:.85rem;bottom:.9rem}
+  .about-panel::after{inset:0;background:linear-gradient(transparent 25%,rgba(6,24,24,.82))}
+}
+
+/* Balanced application collage on tablet and phone */
+@media(min-width:701px) and (max-width:1050px){
+  .applications-section .masonry-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .applications-section .masonry-card{height:300px}
+  .applications-section .masonry-card:last-child{grid-column:span 2}
+}
+@media(max-width:700px){
+  .applications-section .masonry-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .applications-section .masonry-card{height:260px}
+  .applications-section .masonry-card:last-child{grid-column:span 2;height:230px}
+}
+
+/* Keep About Us navigation cards in a clean grid on mobile. */
+@media(max-width:700px){.about-gallery.about-gallery--links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;gap:10px}.about-gallery--links .about-panel,.about-gallery--links .about-panel.is-active{height:210px;flex:none}}
+@media(max-width:380px){.about-gallery.about-gallery--links{grid-template-columns:1fr}.about-gallery--links .about-panel{height:180px}}
+
+
+/* Mobile layout refinement: scoped to phones, desktop rules remain unchanged. */
+@media(max-width:700px){
+  html,body{max-width:100%}
+  body{overflow-x:clip}
+  .site-header,.intro-layout,.about-section,.showcase-section,
+  .business-section,.network-section,.contact-section,.clients-section,
+  .applications-section{min-width:0}
+  .showcase-section,.business-section,.network-section,.contact-section{
+    padding-left:20px;padding-right:20px;padding-top:48px;padding-bottom:48px
+  }
+  .about-section,.intro-layout{padding-left:20px;padding-right:20px}
+  .showcase-heading h2,.about-heading h2,.business-section h2,
+  .network-section h2,.contact-section h2{line-height:1.2}
+  .about-gallery.about-gallery--links{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .about-gallery--links .about-panel,.about-gallery--links .about-panel.is-active{
+    height:172px;min-height:0
+  }
+  .about-gallery--links .about-panel-label{left:12px;right:10px;bottom:12px;line-height:1.25}
+  .about-gallery--links .about-panel-label small{font-size:.7rem;line-height:1.25}
+  .chroma-grid,.masonry-gallery,.applications-section .masonry-gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:10px
+  }
+  .masonry-card,.masonry-card--2,.masonry-card--3,
+  .masonry-card:nth-child(even),.applications-section .masonry-card{
+    height:210px;min-height:0
+  }
+  .applications-section .masonry-card:last-child{height:210px}
+  .chroma-card{min-height:180px}
+  .feature-accordion{height:180px}
+  .feature-panel{padding:2rem .35rem .6rem}
+  .feature-panel-content{gap:.35rem}
+  .feature-panel-content strong{font-size:.85rem;line-height:1.25}
+  .feature-panel-content small{font-size:.7rem;line-height:1.3}
+  .flow-row{height:76px}
+  .flow-trigger{padding:0 14px}
+  .office-grid{grid-template-columns:1fr;gap:8px;margin:1rem 0}
+  .office-card,.office-card.is-selected{
+    min-height:0;padding:13px 16px;border-radius:10px;gap:3px
+  }
+  .office-card small{margin:0;font-size:.65rem}
+  .office-card strong{font-size:1.15rem;line-height:1.25}
+  .office-card span{font-size:.75rem}
+  .office-panel{min-height:0;grid-template-columns:minmax(0,1fr)}
+  .office-info{padding:20px}
+  .office-map{min-height:150px;padding:16px}
+  .contact-form-panel{padding:20px}
+  .contact-form-panel .contact-form textarea{min-height:120px}
+  .site-footer--expanded{padding:36px 20px 20px;gap:1.2rem}
+  .footer-brand img{max-width:170px}
+  .clients-marquee .client-logo-placeholder{width:150px;height:78px}
+  .clients-marquee{min-height:90px}
+}
+@media(max-width:380px){
+  .about-gallery.about-gallery--links,.chroma-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+  .about-gallery--links .about-panel,.about-gallery--links .about-panel.is-active{height:160px}
+  .chroma-card{min-height:165px}
+}
+
+
+/* Mobile alignment and navigation corrections, November 2026 */
+@media(max-width:700px){
+  .site-header{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px}
+  .site-header .brand{min-width:0;flex:0 1 auto}
+  .site-header .brand img{width:clamp(150px,47vw,205px);max-width:100%;height:auto}
+  .site-header .menu-toggle{flex:0 0 auto;margin-left:auto;padding:9px 13px;color:#0d4532;border:1px solid #cbd9d0;border-radius:7px;background:#fff;font-size:14px;line-height:1.4}
+  .site-header .site-nav{position:absolute;top:100%;left:0;right:0;z-index:110;background:white;padding:0 20px 12px;box-shadow:0 10px 18px #0d45321a}
+  .site-header{position:relative;z-index:110}
+  .intro-layout{width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr);gap:20px;padding:18px 20px 36px}
+  .intro-layout>*{min-width:0;max-width:100%}
+  .intro-layout .explore-list a{min-height:54px;gap:12px;padding:8px 6px}
+  .intro-layout .explore-list a span{font-size:clamp(17px,4.5vw,21px)}
+  .intro-layout .explore-list a b{font-family:Arial,sans-serif;font-size:19px;font-variant-emoji:text}
+  .intro-layout .hero-copy{padding:12px 0}
+  .intro-layout h1{font-size:clamp(29px,7vw,37px)}
+  .feature-accordion{height:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .feature-panel,.feature-panel.is-active{display:block;min-width:0;min-height:0;flex:none;padding:12px 14px 12px 46px;border-radius:8px;text-align:left}
+  .feature-number{top:14px;left:13px;font-size:12px}
+  .feature-panel-content,.feature-panel.is-active .feature-panel-content{opacity:1;transform:none;pointer-events:auto;gap:3px}
+  .feature-panel-content strong{font-size:15px}
+  .feature-panel-content small{font-size:12px;line-height:1.4}
+  .quick-nav{right:12px;bottom:18px;gap:8px}
+  .quick-nav .quick-home{display:none}
+  .quick-nav .quick-top{width:42px;height:42px}
+  .quick-nav .quick-top span{font-size:23px}
+  .about-section,.clients-section,.applications-section{max-width:100%;min-width:0}
+  .office-grid,.office-panel,.contact-layout,.contact-fields{min-width:0}
+  .site-footer--expanded{width:100%;max-width:100%}
+}
+
+/* Requested mobile presentation adjustments */
+@media(max-width:700px){
+  .intro-layout .explore-list a{min-height:67px;gap:13px}
+  .intro-layout .explore-list a span{font-size:clamp(23px,6.2vw,30px);font-weight:800;letter-spacing:-.045em}
+  .intro-layout .explore-list a small{font-size:12px;min-width:20px}
+  .intro-layout .explore-list a b{font-size:24px;line-height:1;color:#0d4532}
+  #products .chroma-grid>.chroma-card:last-child{grid-column:1/-1;min-height:210px}
+  #network .office-grid>.office-panel{grid-column:1/-1;margin:0 0 8px}
+  #network .office-grid>.office-panel[hidden]{display:none}
+  #network .office-grid>.office-panel .office-info{padding:18px}
+  #network .office-grid>.office-panel .office-map{min-height:145px}
+  #network .office-map:has(iframe:not([hidden])){padding:0}
+  #network .office-card{cursor:pointer}
+}
+
+/* Keep office details hidden on initial mobile load until a country is selected. */
+@media(max-width:700px){#network .office-panel[hidden]{display:none!important}}
