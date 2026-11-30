@@ -330,11 +330,17 @@ h1{font-size:clamp(2.5rem,4.2vw,3.5rem);line-height:1.14;letter-spacing:-.035em;
 .contact-lead,.contact-info-panel>p{color:#536b60;line-height:1.75}
 .contact-form-panel .contact-form{background:transparent;border:0;border-radius:0;padding:0;max-width:none;margin-top:1.5rem}
 .contact-form-panel .contact-form label{font-size:.9rem;gap:.5rem;margin-bottom:1.2rem}
-.contact-form-panel .contact-form input,.contact-form-panel .contact-form select,.contact-form-panel .contact-form textarea{padding:1rem;border-color:#cadbd2;border-radius:5px;min-height:48px}
+.contact-form-panel .contact-form input,.contact-form-panel .contact-form select,.contact-form-panel .contact-form textarea{padding:.75rem .85rem;border-color:#cadbd2;border-radius:5px;min-height:48px}
 .contact-form-panel .contact-form textarea{min-height:160px;resize:vertical}
+.contact-label{display:block;line-height:1.4}
 .contact-required{color:#15724e;display:inline}
+.contact-form-panel .contact-fields input,.contact-form-panel .contact-fields select{height:48px}
 .contact-form-panel .contact-form button{width:100%;min-height:52px;background:#0d604a}
-.contact-info-panel{padding:clamp(10px,1.5vw,22px) 0}
+.contact-info-panel{padding:clamp(22px,3vw,40px) 0}
+.contact-info-panel h2{font-size:clamp(2rem,3.6vw,3.3rem)}
+.contact-info-panel h2 span{color:#0d604a}
+.contact-info-panel > p:not(.eyebrow){margin-bottom:1.5rem}
+.contact-info-row address{color:#526a5e;font-style:normal;line-height:1.65;margin-top:.35rem}
 .contact-info-row{border-top:1px solid #d5e3db;padding:22px 0}
 .contact-info-row small{display:block;font-size:.72rem;letter-spacing:.1em;color:#568070;margin-bottom:10px}
 .contact-info-row strong{display:block;color:#123d31;font-size:1.08rem}
