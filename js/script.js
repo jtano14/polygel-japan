@@ -167,3 +167,29 @@ if(documentContactForm){
   else mobile.addListener(sync);
   sync();
 })();
+
+/* Reveal the homepage contact heading once it comes into view. */
+const contactHeading=document.querySelector(".contact-cta h2");
+if(contactHeading && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const observer=new IntersectionObserver(entries=>{
+    if(!entries[0].isIntersecting)return;
+    observer.disconnect();
+    let wordIndex=0;
+    contactHeading.querySelectorAll(":scope > span").forEach(line=>{
+      const words=line.textContent.split(" ");
+      line.replaceChildren();
+      words.forEach((word,index)=>{
+        if(index>0)line.append(" ");
+        const piece=document.createElement("span");
+        piece.style.display="inline-block";
+        piece.textContent=word;
+        line.append(piece);
+        piece.animate([
+          {opacity:0,filter:"blur(9px)",transform:"translateY(-.28em)"},
+          {opacity:1,filter:"blur(0)",transform:"translateY(0)"}
+        ],{duration:430,delay:wordIndex++ * 95,easing:"ease-out",fill:"backwards"});
+      });
+    });
+  },{threshold:.4});
+  observer.observe(contactHeading);
+}
