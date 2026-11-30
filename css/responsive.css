@@ -187,6 +187,7 @@
   #network .office-grid>.office-panel[hidden]{display:none}
   #network .office-grid>.office-panel .office-info{padding:18px}
   #network .office-grid>.office-panel .office-map{min-height:145px}
+  #network .office-map:has(iframe:not([hidden])){padding:0}
   #network .office-card{cursor:pointer}
 }
 

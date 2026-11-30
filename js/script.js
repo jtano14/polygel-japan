@@ -69,6 +69,10 @@ const officeDetails=[
   {name:"Florida, USA",type:"SALES OFFICE"},
   {name:"Germany",type:"SALES OFFICE"}
 ];
+const officeMap=document.querySelector("#office-map-frame");
+const officeDirections=document.querySelector("#office-directions");
+const japanOfficeMap=officeMap?.getAttribute("src");
+const japanOfficeDirections=officeDirections?.getAttribute("href");
 officeCards.forEach((card,index)=>{
   card.addEventListener("click",()=>{
     officeCards.forEach((item,i)=>{
@@ -80,12 +84,22 @@ officeCards.forEach((card,index)=>{
     const name=document.querySelector("#office-name");
     const type=document.querySelector("#office-type");
     const address=document.querySelector("#office-address");
-    if(name)name.textContent=office.name;
+    if(name)name.textContent=index===0?"Japan · Amagasaki, Hyogo":office.name;
     if(type)type.textContent=office.type;
     if(address)address.textContent=office.address||"Full office address pending confirmation.";
-    document.querySelectorAll("#network .office-notice, #network .office-map").forEach(element=>{
+    document.querySelectorAll("#network .office-notice, #network .office-map-pending").forEach(element=>{
       element.hidden=Boolean(office.address);
     });
+    if(officeMap&&officeDirections){
+      const query=encodeURIComponent(office.address?.replaceAll("\n",", ")||"");
+      officeMap.hidden=officeDirections.hidden=!office.address;
+      if(office.address){
+        const embed=index===0?japanOfficeMap:`https://www.google.com/maps?q=${query}&output=embed`;
+        if(officeMap.getAttribute("src")!==embed)officeMap.setAttribute("src",embed);
+        officeMap.title=`Map of the ${office.name} office`;
+        officeDirections.href=index===0?japanOfficeDirections:`https://www.google.com/maps/search/?api=1&query=${query}`;
+      }
+    }
   });
 });
 
