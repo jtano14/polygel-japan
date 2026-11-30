@@ -86,6 +86,8 @@ officeCards.forEach((card,index)=>{
     const address=document.querySelector("#office-address");
     if(name)name.textContent=index===0?"Japan · Amagasaki, Hyogo":office.name;
     if(type)type.textContent=office.type;
+    const phone=document.querySelector("#office-phone");
+    if(phone)phone.hidden=index!==0;
     if(address)address.textContent=office.address||"Full office address pending confirmation.";
     document.querySelectorAll("#network .office-notice, #network .office-map-pending").forEach(element=>{
       element.hidden=Boolean(office.address);
