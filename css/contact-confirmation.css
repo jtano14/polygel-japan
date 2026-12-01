@@ -1,0 +1,29 @@
+.contact-card{
+  display:grid;
+  min-width:0;
+  perspective:1000px;
+}
+.contact-card > .contact-form-panel{grid-area:1 / 1}
+.contact-card > .contact-form-panel[inert]{visibility:hidden}
+.contact-card .contact-confirmation:not([hidden]){
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  background:#e9f7cc;
+  border-color:#b6d786;
+  color:#103b2e;
+}
+.contact-card .contact-confirmation h2{
+  font-size:clamp(2.5rem,6vw,4.5rem);
+  margin:0;
+}
+.contact-confirmation p{font-size:1.2rem;margin:.5rem 0 1.5rem}
+.contact-confirmation-return{border:0;cursor:pointer;font:inherit}
+@media(prefers-reduced-motion:no-preference){
+  .contact-card .contact-card-reveal{animation:contact-card-turn .42s ease-out}
+}
+@keyframes contact-card-turn{
+  from{opacity:.35;transform:rotateY(-86deg)}
+  to{opacity:1;transform:rotateY(0)}
+}

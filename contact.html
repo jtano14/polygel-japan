@@ -11,7 +11,9 @@
   <link rel="stylesheet" href="css/styles.css?v=quick-nav-font-1">
   <link rel="stylesheet" href="css/responsive.css?v=floating-nav-1">
   <script src="js/script.js?v=office-align-20261130-1" defer></script>
-<link rel="stylesheet" href="css/legal.css?v=light-palette-1"><script src="js/cookies.js?v=contact-page-1" defer></script></head>
+<link rel="stylesheet" href="css/legal.css?v=light-palette-1"><script src="js/cookies.js?v=contact-page-1" defer></script><link rel="stylesheet" href="css/contact-confirmation.css">
+<script src="js/contact-confirmation.js" defer></script>
+</head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
@@ -24,8 +26,9 @@
     </nav>
   </header>
   <main id="main">
-<section id="contact" class="contact-section" aria-labelledby="contact-heading">
+<section id="contact" class="contact-section" aria-label="Contact Polygel Japan">
 <div class="contact-layout">
+<div class="contact-card">
 <div class="contact-form-panel"><p class="eyebrow">CONTACT FORM</p><h1 id="contact-heading">Tell us about your inquiry.</h1><p class="contact-lead">Please share your requirements, intended application or product grade. Our team will review your inquiry.</p>
 <form class="contact-form" id="contact-form" method="POST" data-formspree-pending="true">
 <div class="contact-fields"><label><span class="contact-label">Full name <span class="contact-required" aria-hidden="true">*</span></span><input name="name" autocomplete="name" required></label>
@@ -37,6 +40,12 @@
 <input type="hidden" name="inquiry_source" id="contact-source" value="Website contact section">
 <button type="submit" disabled>Send Inquiry (coming soon)</button>
 <p class="contact-note">Online inquiries are coming soon. In the meantime, you can reach our Japan office by email or phone.</p></form></div>
+<div class="contact-form-panel contact-confirmation" hidden>
+  <h2 id="contact-confirmation-heading" tabindex="-1">Thank you.</h2>
+  <p>We’ll be in touch shortly.</p>
+  <button type="button" class="button contact-confirmation-return">Send another inquiry <span aria-hidden="true">→</span></button>
+</div>
+</div>
 
 <aside class="contact-info-panel" aria-labelledby="contact-office-heading">
   <p class="eyebrow">REACH OUR TEAM</p>
