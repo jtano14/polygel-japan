@@ -158,7 +158,7 @@ h1{font-size:clamp(2.5rem,4.2vw,3.5rem);line-height:1.14;letter-spacing:-.035em;
 .chroma-caption span{font-size:.72rem;color:#b7e16d;font-weight:700}
 .chroma-caption h3{font-size:clamp(1rem,1.5vw,1.3rem);line-height:1.25;margin:.3rem 0 0}
 @media(hover:hover) and (pointer:fine){.chroma-card:hover img{filter:grayscale(0) brightness(.85);transform:scale(1.06)}.chroma-card:hover::after{border-color:var(--card-accent)}}
-.applications-section{border-top:1px solid var(--border)}
+#products.showcase-section,.applications-section{border-top:1px solid var(--border)}
 .masonry-gallery{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;align-items:start}
 .masonry-card{position:relative;min-width:0;height:360px;overflow:hidden;border-radius:9px;background:#16332e}
 .masonry-card--2{height:420px}.masonry-card--3{height:385px}
@@ -171,7 +171,8 @@ h1{font-size:clamp(2.5rem,4.2vw,3.5rem);line-height:1.14;letter-spacing:-.035em;
 @media(prefers-reduced-motion:reduce){.chroma-card img,.chroma-card::after,.masonry-card img{transition:none}}
 
 /* Customer marquee: placeholders until approved client logos are supplied */
-.clients-section{padding:2rem 0 2.25rem;border-top:1px solid var(--border);overflow:hidden}
+.clients-section{position:relative;overflow:hidden}
+.clients-section::before{content:"";position:absolute;top:0;left:0;right:0;max-width:1500px;margin-inline:auto;border-top:1px solid var(--border)}
 .clients-heading{max-width:1500px;margin:0 auto 1.25rem;padding:0 clamp(1rem,2.5vw,3rem)}
 .clients-heading .eyebrow{margin:0 0 .25rem}
 .clients-heading h2{font-size:clamp(1.8rem,3vw,2.6rem);margin:0;line-height:1.2}
@@ -399,13 +400,13 @@ h1{font-size:clamp(2.5rem,4.2vw,3.5rem);line-height:1.14;letter-spacing:-.035em;
 @media(prefers-reduced-motion:reduce){.about-gallery--links .about-panel{transition:none}}
 
 /* Customers & Affiliations: balanced spacing and centered marquee artwork. */
-.clients-section{padding-top:clamp(3.5rem,5vw,5rem);padding-bottom:clamp(4rem,6vw,6rem)}
-.clients-heading{margin-bottom:2rem}
+.clients-section{padding-block:clamp(2.5rem,4vw,4rem)}
+.clients-heading{margin-bottom:clamp(2.5rem,4vw,4rem)}
 .clients-marquee{min-height:128px;display:flex;align-items:center}
 .clients-track,.clients-set{align-items:center}
 .clients-marquee .client-logo-placeholder{height:120px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .clients-marquee .client-logo-placeholder img{display:block;object-fit:contain;object-position:center center;margin:auto}
-@media(max-width:700px){.clients-section{padding-top:3rem;padding-bottom:3.5rem}.clients-heading{margin-bottom:1.5rem}.clients-marquee{min-height:112px}.clients-marquee .client-logo-placeholder{height:108px}}
+@media(max-width:700px){.clients-section{padding-block:2.5rem}.clients-heading{margin-bottom:2.5rem}.clients-marquee{min-height:112px}.clients-marquee .client-logo-placeholder{height:108px}}
 
 /* Keep the three adjacent homepage section titles identical. */
 .about-heading h2,.clients-heading h2,.showcase-heading h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.2;font-weight:700}
