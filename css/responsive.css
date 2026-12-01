@@ -168,8 +168,7 @@
   .feature-panel-content strong{font-size:15px}
   .feature-panel-content small{font-size:12px;line-height:1.4}
   .quick-nav{right:12px;bottom:18px;gap:8px}
-  .quick-nav .quick-home{display:none}
-  .quick-nav .quick-top{width:42px;height:42px}
+  .quick-nav .quick-home,.quick-nav .quick-top{width:42px;height:42px}
   .quick-nav .quick-top span{font-size:23px}
   .about-section,.clients-section,.applications-section{max-width:100%;min-width:0}
   .office-grid,.office-panel,.contact-layout,.contact-fields{min-width:0}
