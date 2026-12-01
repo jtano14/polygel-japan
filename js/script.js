@@ -193,3 +193,23 @@ if(contactHeading && "IntersectionObserver" in window && !window.matchMedia("(pr
   },{threshold:.4});
   observer.observe(contactHeading);
 }
+
+/* Keep product sections in the same visual and keyboard order at each width. */
+(()=>{
+  const workspace=document.querySelector(".product-workspace");
+  const information=workspace?.querySelector(":scope > .technical-panel");
+  const documents=workspace?.querySelector(":scope > .document-area");
+  const basket=workspace?.querySelector(":scope > .request-basket");
+  if(!information||!documents||!basket)return;
+
+  const mobile=window.matchMedia("(max-width:700px)");
+  function updateOrder(){
+    if(mobile.matches){
+      if(information.nextElementSibling!==documents)documents.before(information);
+    }else if(basket.nextElementSibling!==information){
+      basket.after(information);
+    }
+  }
+  mobile.addEventListener("change",updateOrder);
+  updateOrder();
+})();
