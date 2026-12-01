@@ -183,7 +183,6 @@ h1{font-size:clamp(2.5rem,4.2vw,3.5rem);line-height:1.14;letter-spacing:-.035em;
 .client-logo-placeholder{width:185px;height:86px;display:flex;align-items:center;justify-content:center;gap:.7rem;border:1px solid var(--border);background:#fff;color:#78877d;font-size:.82rem;font-weight:700;letter-spacing:.08em;flex:none}
 .client-logo-symbol{width:25px;height:25px;border:3px solid #b8c9bd;border-radius:50%;display:block}
 @keyframes clients-scroll{to{transform:translateX(-50%)}}
-@media(hover:hover) and (pointer:fine){.clients-marquee:hover .clients-track{animation-play-state:paused}}
 @media(prefers-reduced-motion:reduce){.clients-track{animation:none}.clients-marquee{overflow-x:auto;mask-image:none}.clients-set[aria-hidden="true"]{display:none}}
 
 
