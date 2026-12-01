@@ -202,6 +202,26 @@ h1{font-size:clamp(2.5rem,4.2vw,3.5rem);line-height:1.14;letter-spacing:-.035em;
 .flow-trigger:focus-visible{outline:3px solid #b4d966;outline-offset:-4px}
 .flow-details{background:#f3f7f4}
 .flow-detail{padding:clamp(1.25rem,2.5vw,2rem);border:1px solid var(--border);border-top:0}
+@media(min-width:901px){
+  .flow-detail{
+    position:relative;
+    padding-right:36%;
+  }
+  .flow-detail::after{
+    content:"";
+    position:absolute;
+    inset:0 0 0 auto;
+    width:35%;
+    pointer-events:none;
+    background-image:linear-gradient(90deg,#f3f7f4,rgba(243,247,244,.38)),var(--flow-detail-photo);
+    background-position:right center;
+    background-repeat:no-repeat;
+    background-size:100% 100%,cover;
+  }
+  #flow-detail-0{--flow-detail-photo:url("../assets/business/distribution.webp")}
+  #flow-detail-1{--flow-detail-photo:url("../assets/business/sourcing.webp")}
+  #flow-detail-2{--flow-detail-photo:url("../assets/business/technical-collaboration.webp")}
+}
 .flow-detail[hidden]{display:none}
 .flow-detail strong{display:block;font-size:1.25rem;line-height:1.3}
 .flow-detail p{max-width:76ch;margin:.6rem 0 0;font-size:1rem;line-height:1.65;color:#40584c}
