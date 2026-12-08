@@ -66,7 +66,7 @@ const officeDetails=[
   {name:"India",type:"HEADQUARTERS · MANUFACTURING · TRADE & SALES",address:"2204, 22nd floor, G-Square Business\nPark CHS Ltd., Opp. Sanpada Railway Station,\nSector 30A, Vashi, Navi Mumbai 400705"},
   {name:"Brunei",type:"MANUFACTURING HUB",address:"Plot 5C1B, Salambigar Industrial Park,\nBrunei Darussalam, BU1129"},
   {name:"Singapore",type:"TRADE & SALES",address:"531 Upper Cross Street,\n#02-11 Hong Lim Complex,\nSingapore 050531"},
-  {name:"Florida, USA",type:"SALES OFFICE"},
+  {name:"Florida, USA",type:"SALES OFFICE",address:"12850 Carringtonn Circle,\nNaples, FL 34105,\nUS"},
   {name:"City TBA, Germany",type:"SALES OFFICE"}
 ];
 const officeMap=document.querySelector("#office-map-frame");
@@ -96,7 +96,7 @@ officeCards.forEach((card,index)=>{
       element.hidden=Boolean(office.address);
     });
     if(officeMap&&officeDirections){
-      const query=encodeURIComponent(office.address?.replaceAll("\n"," ")||"");
+      const query=encodeURIComponent(office.address?.replaceAll("\n"," ").replace("Carringtonn Circle","Carrington Circle")||"");
       officeMap.hidden=officeDirections.hidden=!office.address;
       if(office.address){
         const embed=index===0?japanOfficeMap:`https://www.google.com/maps?q=${query}&output=embed`;
