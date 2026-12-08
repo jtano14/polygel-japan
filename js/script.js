@@ -115,6 +115,8 @@ officeCards.forEach((card,index)=>{
 /* Prefill contact inquiries from application, product and document links. */
 const documentContactForm=document.querySelector("#contact-form");
 if(documentContactForm){
+  const ja=document.documentElement.lang==="ja";
+  const tr=window.polygelJa||((v)=>v);
   const params=new URLSearchParams(window.location.search);
   const topic=documentContactForm.querySelector('[name="topic"]');
   const message=documentContactForm.querySelector('[name="message"]');
@@ -124,13 +126,13 @@ if(documentContactForm){
   const requestedSource=params.get("source");
   if(requestedTopic&&validTopics.includes(requestedTopic)&&topic)topic.value=requestedTopic;
   if(requestedSource&&source)source.value=requestedSource.slice(0,160);
-  if(requestedSource&&message)message.value="Regarding: "+requestedSource.slice(0,160)+"\n\n";
+  if(requestedSource&&message)message.value=(ja?"件名：":"Regarding: ")+tr(requestedSource.slice(0,160))+"\n\n";
   try{
     const requests=JSON.parse(sessionStorage.getItem("polygel-japan-document-requests")||"[]");
     if(Array.isArray(requests)&&requests.length&&message){
-      const lines=requests.filter(item=>item&&typeof item.family==="string"&&typeof item.document==="string").map(item=>"- "+item.family+": "+item.document);
+      const lines=requests.filter(item=>item&&typeof item.family==="string"&&typeof item.document==="string").map(item=>"- "+tr(item.family)+": "+tr(item.document));
       if(lines.length){
-        message.value="Technical document request:\n"+lines.join("\n")+"\n\nAdditional information:\n";
+        message.value=(ja?"技術資料のご請求：\n":"Technical document request:\n")+lines.join("\n")+(ja?"\n\nその他のご要望：\n":"\n\nAdditional information:\n");
         if(topic)topic.value="Product Inquiry";
         if(source)source.value="Technical document request";
       }
