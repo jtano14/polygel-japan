@@ -1,6 +1,151 @@
-/* Japanese typography and language selector */
-html[lang="ja"] body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.8}
-html[lang="ja"] .hero h1{font-size:clamp(2rem,4vw,4.2rem);letter-spacing:-.04em}
-html[lang="ja"] .flow-trigger strong{font-size:clamp(.9rem,1.65vw,1.4rem)}
-.site-nav .language-switch{border:1px solid currentColor;border-radius:5px;padding:.35rem .65rem;white-space:nowrap}
-@media(max-width:1050px){.site-nav .language-switch{align-self:flex-start;margin-top:.5rem}}
+/* Fixed dimensions in both languages, including the mobile navigation. */
+.site-nav .language-switch {
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  width:88px;
+  min-width:88px;
+  height:40px;
+  padding:0;
+  border:1px solid currentColor;
+  border-radius:5px;
+  font-size:15px;
+  font-weight:600;
+  line-height:1;
+  letter-spacing:0;
+  white-space:nowrap;
+}
+@media(max-width:1050px) {
+  .site-nav .language-switch {align-self:flex-start;margin-top:.5rem}
+}
+
+/* Japanese type system; the English layout retains its original typography. */
+html[lang="ja"] body {
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  font-size:16px;
+  font-weight:400;
+  line-height:1.8;
+  letter-spacing:.015em;
+  line-break:strict;
+}
+html[lang="ja"] button,
+html[lang="ja"] input,
+html[lang="ja"] select,
+html[lang="ja"] textarea {font-family:inherit}
+html[lang="ja"] .site-nav a {font-size:15px;font-weight:500;letter-spacing:0}
+html[lang="ja"] .site-nav .language-switch {font-weight:600}
+html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3 {
+  letter-spacing:.01em;
+  font-weight:700;
+  line-height:1.35;
+}
+html[lang="ja"] .eyebrow {font-size:13px;letter-spacing:.06em}
+html[lang="ja"] .about-heading h2,
+html[lang="ja"] .clients-heading h2,
+html[lang="ja"] .showcase-heading h2 {font-size:clamp(30px,3vw,40px);line-height:1.35}
+html[lang="ja"] .about-heading>p,
+html[lang="ja"] .showcase-heading>p,
+html[lang="ja"] .intro-layout .hero-copy>p:not(.eyebrow),
+html[lang="ja"] .flow-detail p,
+html[lang="ja"] .contact-cta p {font-size:16px;line-height:1.8}
+html[lang="ja"] .clients-heading>p:last-child,
+html[lang="ja"] .showcase-note {font-size:14px;line-height:1.7}
+
+/* The hero has exactly two intentional lines, sized to its own column. */
+html[lang="ja"] .intro-layout .hero-copy {container-type:inline-size;min-width:0}
+html[lang="ja"] .intro-layout h1 {
+  font-size:clamp(24px,4vw,56px);
+  font-size:clamp(24px,10.25cqi,56px);
+  font-weight:700;
+  line-height:1.35;
+  letter-spacing:0;
+  margin:12px 0 16px;
+}
+html[lang="ja"] .hero-title-line {display:block;white-space:nowrap}
+html[lang="ja"] .intro-layout .hero-copy>p:not(.eyebrow) {margin:0;max-width:100%}
+html[lang="ja"] .intro-layout .explore-list a span {
+  font-size:clamp(19px,2.1vw,29px);
+  font-weight:700;
+  line-height:1.45;
+  letter-spacing:0;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+
+/* Expandable features and cards: readable headings and descriptions. */
+html[lang="ja"] .feature-panel-content strong {font-size:clamp(16px,1.5vw,20px);line-height:1.5}
+html[lang="ja"] .feature-panel-content small {font-size:14px;line-height:1.7;color:#f1f7f4}
+html[lang="ja"] .feature-accordion {height:300px}
+html[lang="ja"] .about-gallery--links .about-panel-label {font-size:19px;line-height:1.5;letter-spacing:.025em}
+html[lang="ja"] .about-gallery--links .about-panel-label small {font-size:14px;line-height:1.6}
+html[lang="ja"] .chroma-caption h3,
+html[lang="ja"] .masonry-caption h3 {font-size:clamp(17px,1.5vw,20px);line-height:1.45}
+html[lang="ja"] .chroma-caption h3 {height:auto;min-height:2.9em}
+html[lang="ja"] .masonry-caption p {font-size:14px;line-height:1.6}
+html[lang="ja"] .flow-trigger strong {font-size:clamp(20px,2.1vw,30px);line-height:1.5;letter-spacing:0}
+html[lang="ja"] .flow-detail strong {font-size:22px;line-height:1.45}
+html[lang="ja"] .office-card strong {font-size:clamp(17px,1.55vw,23px);line-height:1.45;letter-spacing:0}
+html[lang="ja"] .office-card small,
+html[lang="ja"] .office-card span {font-size:13px;line-height:1.5;letter-spacing:0}
+html[lang="ja"] .contact-cta h2 {font-size:clamp(28px,3.3vw,48px);line-height:1.4;letter-spacing:0}
+html[lang="ja"] .footer-brand p,
+html[lang="ja"] .footer-links a,
+html[lang="ja"] .footer-bottom {font-size:14px;line-height:1.7}
+
+/* Japanese is upright top-to-bottom when collapsed, horizontal when expanded. */
+@media(min-width:701px) {
+  html[lang="ja"] .about-gallery--links .about-panel-label,
+  html[lang="ja"] .about-gallery--links:hover .about-panel:first-child .about-panel-label,
+  html[lang="ja"] .about-gallery--links:focus-within .about-panel:first-child .about-panel-label,
+  html[lang="ja"] .about-panel:not(.is-active) .about-panel-label {
+    writing-mode:vertical-rl;
+    text-orientation:upright;
+    transform:none;
+    top:16px;
+    bottom:auto;
+    left:14px;
+    right:auto;
+    font-size:18px;
+    line-height:1.5;
+    white-space:nowrap;
+  }
+  html[lang="ja"] .about-gallery--links:not(:hover):not(:focus-within) .about-panel:first-child .about-panel-label,
+  html[lang="ja"] .about-gallery--links .about-panel:hover .about-panel-label,
+  html[lang="ja"] .about-gallery--links .about-panel:focus-visible .about-panel-label,
+  html[lang="ja"] .about-panel.is-active .about-panel-label {
+    writing-mode:horizontal-tb;
+    text-orientation:mixed;
+    transform:none;
+    top:auto;
+    bottom:16px;
+    left:16px;
+    right:12px;
+    font-size:22px;
+    white-space:normal;
+  }
+  html[lang="ja"] .about-gallery--links .about-panel-label small {
+    display:none;
+  }
+  html[lang="ja"] .about-gallery--links:not(:hover):not(:focus-within) .about-panel:first-child .about-panel-label small,
+  html[lang="ja"] .about-gallery--links .about-panel:hover .about-panel-label small,
+  html[lang="ja"] .about-gallery--links .about-panel:focus-visible .about-panel-label small {
+    display:block;
+  }
+}
+
+/* Phone layouts use horizontal text and naturally wrapping descriptions. */
+@media(max-width:700px) {
+  html[lang="ja"] .intro-layout .explore-list a span {font-size:clamp(19px,5.5vw,24px)}
+  html[lang="ja"] .feature-accordion {height:auto}
+  html[lang="ja"] .feature-panel-content strong {font-size:17px}
+  html[lang="ja"] .feature-panel-content small {font-size:14px;line-height:1.65}
+  html[lang="ja"] .about-gallery--links .about-panel-label {font-size:17px;writing-mode:horizontal-tb;transform:none}
+  html[lang="ja"] .about-gallery--links .about-panel-label small {font-size:13px}
+  html[lang="ja"] .chroma-caption h3,
+  html[lang="ja"] .masonry-caption h3 {font-size:17px;min-height:0}
+  html[lang="ja"] .masonry-caption p {font-size:14px}
+  html[lang="ja"] .flow-trigger strong {font-size:clamp(17px,4.7vw,22px)}
+  html[lang="ja"] .office-card strong {font-size:19px}
+}
