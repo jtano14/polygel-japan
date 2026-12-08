@@ -149,3 +149,15 @@ html[lang="ja"] .footer-bottom {font-size:14px;line-height:1.7}
   html[lang="ja"] .flow-trigger strong {font-size:clamp(17px,4.7vw,22px)}
   html[lang="ja"] .office-card strong {font-size:19px}
 }
+
+/* Japanese copy wrapping: preserve intended desktop lines, allow natural mobile wraps. */
+html[lang="ja"] .about-heading>p {max-width:none;flex:0 1 auto}
+html[lang="ja"] .contact-cta p {max-width:none}
+html[lang="ja"] .contact-cta h2 {font-size:clamp(25px,2.6vw,43px)}
+html[lang="ja"] .jp-cta-line {display:block}
+@media(min-width:1200px){html[lang="ja"] .about-heading>p {white-space:nowrap}html[lang="ja"] .contact-cta-inner {grid-template-columns:1.15fr 1fr;gap:3vw}html[lang="ja"] .contact-cta h2 span {white-space:nowrap}html[lang="ja"] .contact-cta p {font-size:clamp(12px,1.05vw,16px)}html[lang="ja"] .jp-cta-line {white-space:nowrap}}
+html[lang="ja"] .industry-hero h1,html[lang="ja"] .product-hero h1 {font-size:clamp(28px,4vw,54px);overflow-wrap:anywhere}
+html[lang="ja"] .corporate-section p,html[lang="ja"] .industry-wrap p,html[lang="ja"] .technical-content p {line-height:1.85}
+html[lang="ja"] .family-card strong {line-height:1.45;overflow-wrap:anywhere}
+html[lang="ja"] .contact-form label {line-height:1.6}
+html[lang="ja"] .site-nav {letter-spacing:0}
