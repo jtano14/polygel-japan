@@ -59,7 +59,7 @@ document.querySelectorAll(".quick-top").forEach(button=>{
   });
 });
 
-/* Office selector: Germany is retained for future activation. */
+/* Office selector */
 const officeCards=[...document.querySelectorAll(".office-card")];
 const japanesePage=document.documentElement.lang==="ja";
 const officeDetails=[
@@ -68,7 +68,7 @@ const officeDetails=[
   {name:"Brunei",type:"MANUFACTURING HUB",address:"Plot 5C1B, Salambigar Industrial Park,\nBrunei Darussalam, BU1129"},
   {name:"Singapore",type:"TRADE & SALES",address:"531 Upper Cross Street,\n#02-11 Hong Lim Complex,\nSingapore 050531"},
   {name:"Florida, USA",type:"SALES OFFICE",address:"12850 Carringtonn Circle,\nNaples, FL 34105,\nUS"},
-  {name:"City TBA, Germany",type:"SALES OFFICE"}
+  {name:"France",type:"SALES OFFICE",address:"BIEHLER\n49 Avenue Roger Coté,\n33600 Pessac, FRANCE",mapAddress:"49 Avenue Roger Coté, 33600 Pessac, France"}
 ];
 const officeMap=document.querySelector("#office-map-frame");
 const officeDirections=document.querySelector("#office-directions");
@@ -86,11 +86,11 @@ officeCards.forEach((card,index)=>{
     const name=document.querySelector("#office-name");
     const type=document.querySelector("#office-type");
     const address=document.querySelector("#office-address");
-    const names=["日本","インド","ブルネイ","シンガポール","米国・フロリダ","ドイツ"];
+    const names=["日本","インド","ブルネイ","シンガポール","米国・フロリダ","フランス"];
     const types=["貿易・販売","本社・製造・貿易・販売","製造拠点","貿易・販売","営業拠点","営業拠点"];
     if(name)name.textContent=japanesePage?names[index]:office.name;
     const city=document.querySelector("#office-city");
-    if(city)city.textContent=index===0?(japanesePage?"兵庫県尼崎市":"Amagasaki, Hyogo"):"";
+    if(city)city.textContent=index===0?(japanesePage?"兵庫県尼崎市":"Amagasaki, Hyogo"):index===5?(japanesePage?"ペサック":"Pessac"):"";
     if(type)type.textContent=japanesePage?types[index]:office.type;
     const phone=document.querySelector("#office-phone");
     if(phone)phone.hidden=index!==0;
@@ -99,7 +99,7 @@ officeCards.forEach((card,index)=>{
       element.hidden=Boolean(office.address);
     });
     if(officeMap&&officeDirections){
-      const query=encodeURIComponent(office.address?.replaceAll("\n"," ").replace("Carringtonn Circle","Carrington Circle")||"");
+      const query=encodeURIComponent((office.mapAddress||office.address)?.replaceAll("\n"," ").replace("Carringtonn Circle","Carrington Circle")||"");
       officeMap.hidden=officeDirections.hidden=!office.address;
       if(office.address){
         const embed=index===0?japanOfficeMap:`https://www.google.com/maps?q=${query}&output=embed`;
