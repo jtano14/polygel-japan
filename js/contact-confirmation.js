@@ -10,15 +10,16 @@
   const submit = form.querySelector('button[type="submit"]');
   const status = form.querySelector("#contact-status");
   if (!submit || !status) return;
+  const ja = document.documentElement.lang === "ja";
   let sending = false;
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (sending || !form.reportValidity()) return;
     sending = true;
     submit.disabled = true;
-    submit.textContent = "Sending…";
+    submit.textContent = ja ? "送信中…" : "Sending…";
     status.hidden = false;
-    status.textContent = "Sending your inquiry…";
+    status.textContent = ja ? "お問い合わせを送信しています…" : "Sending your inquiry…";
     try {
       const data = new FormData(form);
       const referrer = document.referrer;
@@ -38,11 +39,11 @@
       try { sessionStorage.removeItem("polygel-japan-document-requests"); } catch (_) {}
       form.dispatchEvent(new Event("inquiry:sent"));
     } catch (_) {
-      status.textContent = "Your inquiry could not be confirmed. Please try again or email info@polygel.co.jp.";
+      status.textContent = ja ? "送信を確認できませんでした。再度お試しいただくか、info@polygel.co.jpへご連絡ください。" : "Your inquiry could not be confirmed. Please try again or email info@polygel.co.jp.";
     } finally {
       sending = false;
       submit.disabled = false;
-      submit.textContent = "Send Inquiry";
+      submit.textContent = ja ? "送信する" : "Send Inquiry";
     }
   });
 

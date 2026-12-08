@@ -61,6 +61,7 @@ document.querySelectorAll(".quick-top").forEach(button=>{
 
 /* Office selector: Germany is retained for future activation. */
 const officeCards=[...document.querySelectorAll(".office-card")];
+const japanesePage=document.documentElement.lang==="ja";
 const officeDetails=[
   {name:"Japan",type:"TRADE & SALES",address:"1-22-9, Tsukaguchi-cho,\nAmagasaki, Hyogo,\nJapan 661-0002"},
   {name:"India",type:"HEADQUARTERS · MANUFACTURING · TRADE & SALES",address:"2204, 22nd floor, G-Square Business\nPark CHS Ltd., Opp. Sanpada Railway Station,\nSector 30A, Vashi, Navi Mumbai 400705"},
@@ -85,13 +86,15 @@ officeCards.forEach((card,index)=>{
     const name=document.querySelector("#office-name");
     const type=document.querySelector("#office-type");
     const address=document.querySelector("#office-address");
-    if(name)name.textContent=office.name;
+    const names=["日本","インド","ブルネイ","シンガポール","米国・フロリダ","ドイツ"];
+    const types=["貿易・販売","本社・製造・貿易・販売","製造拠点","貿易・販売","営業拠点","営業拠点"];
+    if(name)name.textContent=japanesePage?names[index]:office.name;
     const city=document.querySelector("#office-city");
-    if(city)city.textContent=index===0?"Amagasaki, Hyogo":"";
-    if(type)type.textContent=office.type;
+    if(city)city.textContent=index===0?(japanesePage?"兵庫県尼崎市":"Amagasaki, Hyogo"):"";
+    if(type)type.textContent=japanesePage?types[index]:office.type;
     const phone=document.querySelector("#office-phone");
     if(phone)phone.hidden=index!==0;
-    if(address)address.textContent=office.address||"";
+    if(address)address.textContent=japanesePage&&index===0?"〒661-0002\n兵庫県尼崎市塚口町1-22-9":office.address||"";
     document.querySelectorAll("#office-directions-pending, #network .office-map-pending").forEach(element=>{
       element.hidden=Boolean(office.address);
     });
@@ -101,7 +104,7 @@ officeCards.forEach((card,index)=>{
       if(office.address){
         const embed=index===0?japanOfficeMap:`https://www.google.com/maps?q=${query}&output=embed`;
         if(officeMap.getAttribute("src")!==embed)officeMap.setAttribute("src",embed);
-        officeMap.title=`Map of the ${office.name} office`;
+        officeMap.title=japanesePage?`${names[index]}拠点の地図`:`Map of the ${office.name} office`;
         officeDirections.href=index===0?japanOfficeDirections:`https://www.google.com/maps/search/?api=1&query=${query}`;
       }
     }
@@ -112,6 +115,8 @@ officeCards.forEach((card,index)=>{
 /* Prefill contact inquiries from application, product and document links. */
 const documentContactForm=document.querySelector("#contact-form");
 if(documentContactForm){
+  const ja=document.documentElement.lang==="ja";
+  const tr=window.polygelJa||((v)=>v);
   const params=new URLSearchParams(window.location.search);
   const topic=documentContactForm.querySelector('[name="topic"]');
   const message=documentContactForm.querySelector('[name="message"]');
@@ -121,13 +126,13 @@ if(documentContactForm){
   const requestedSource=params.get("source");
   if(requestedTopic&&validTopics.includes(requestedTopic)&&topic)topic.value=requestedTopic;
   if(requestedSource&&source)source.value=requestedSource.slice(0,160);
-  if(requestedSource&&message)message.value="Regarding: "+requestedSource.slice(0,160)+"\n\n";
+  if(requestedSource&&message)message.value=(ja?"件名：":"Regarding: ")+tr(requestedSource.slice(0,160))+"\n\n";
   try{
     const requests=JSON.parse(sessionStorage.getItem("polygel-japan-document-requests")||"[]");
     if(Array.isArray(requests)&&requests.length&&message){
-      const lines=requests.filter(item=>item&&typeof item.family==="string"&&typeof item.document==="string").map(item=>"- "+item.family+": "+item.document);
+      const lines=requests.filter(item=>item&&typeof item.family==="string"&&typeof item.document==="string").map(item=>"- "+tr(item.family)+": "+tr(item.document));
       if(lines.length){
-        message.value="Technical document request:\n"+lines.join("\n")+"\n\nAdditional information:\n";
+        message.value=(ja?"技術資料のご請求：\n":"Technical document request:\n")+lines.join("\n")+(ja?"\n\nその他のご要望：\n":"\n\nAdditional information:\n");
         if(topic)topic.value="Product Inquiry";
         if(source)source.value="Technical document request";
       }
