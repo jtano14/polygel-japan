@@ -11,8 +11,9 @@
 
   const banner=document.createElement("dialog");
   banner.className="cookie-banner";
-  banner.setAttribute("aria-label","Cookie preferences");
-  banner.innerHTML='<div class="cookie-banner-inner"><p>Polygel Japan uses optional analytics cookies to understand website traffic and improve our services. Analytics remains off unless you accept. Read our <a href="privacy.html">Privacy Policy</a>.</p><div class="cookie-actions"><button type="button" data-cookie-choice="reject">Reject</button><button type="button" data-cookie-choice="accept">Accept analytics</button></div></div>';
+  const ja=document.documentElement.lang==="ja";
+  banner.setAttribute("aria-label",ja?"Cookie設定":"Cookie preferences");
+  banner.innerHTML=ja?'<div class="cookie-banner-inner"><p>当社は、ウェブサイトの利用状況を把握しサービスを改善するため、任意の分析用Cookieを使用します。同意されるまでアクセス解析は無効です。<a href="../privacy.html">プライバシーポリシー</a>をご覧ください。</p><div class="cookie-actions"><button type="button" data-cookie-choice="reject">拒否する</button><button type="button" data-cookie-choice="accept">分析用Cookieに同意</button></div></div>':'<div class="cookie-banner-inner"><p>Polygel Japan uses optional analytics cookies to understand website traffic and improve our services. Analytics remains off unless you accept. Read our <a href="privacy.html">Privacy Policy</a>.</p><div class="cookie-actions"><button type="button" data-cookie-choice="reject">Reject</button><button type="button" data-cookie-choice="accept">Accept analytics</button></div></div>';
   document.body.appendChild(banner);
   if(choice!=="accept"&&choice!=="reject")banner.show();
 

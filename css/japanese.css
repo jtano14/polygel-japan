@@ -1,0 +1,6 @@
+/* Japanese typography and language selector */
+html[lang="ja"] body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.8}
+html[lang="ja"] .hero h1{font-size:clamp(2rem,4vw,4.2rem);letter-spacing:-.04em}
+html[lang="ja"] .flow-trigger strong{font-size:clamp(.9rem,1.65vw,1.4rem)}
+.site-nav .language-switch{border:1px solid currentColor;border-radius:5px;padding:.35rem .65rem;white-space:nowrap}
+@media(max-width:1050px){.site-nav .language-switch{align-self:flex-start;margin-top:.5rem}}
