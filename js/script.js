@@ -59,7 +59,7 @@ document.querySelectorAll(".quick-top").forEach(button=>{
   });
 });
 
-/* Office selector: functions are confirmed; precise addresses remain pending. */
+/* Office selector: Germany is retained for future activation. */
 const officeCards=[...document.querySelectorAll(".office-card")];
 const officeDetails=[
   {name:"Japan",type:"TRADE & SALES",address:"1-22-9, Tsukaguchi-cho,\nAmagasaki, Hyogo,\nJapan 661-0002"},
@@ -75,6 +75,7 @@ const japanOfficeMap=officeMap?.getAttribute("src");
 const japanOfficeDirections=officeDirections?.getAttribute("href");
 officeCards.forEach((card,index)=>{
   card.addEventListener("click",()=>{
+    if(card.hidden)return;
     officeCards.forEach((item,i)=>{
       item.classList.toggle("is-selected",i===index);
       item.setAttribute("aria-pressed",String(i===index));
@@ -155,7 +156,7 @@ if(documentContactForm){
   }
   cards.forEach((card,index)=>{
     card.addEventListener("click",()=>{
-      if(!mobile.matches)return;
+      if(card.hidden||!mobile.matches)return;
       expanded=expanded===index?-1:index;
       if(expanded<0){
         cards.forEach(item=>{item.classList.remove("is-selected");item.setAttribute("aria-pressed","false");});
